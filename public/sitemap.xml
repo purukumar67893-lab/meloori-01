@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://meloori.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/songs</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/albums</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/artists</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/playlists</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/explore</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/charts</loc>
+  </url>
+  <url>
+    <loc>https://meloori.vercel.app/moods</loc>
+  </url>
+</urlset>

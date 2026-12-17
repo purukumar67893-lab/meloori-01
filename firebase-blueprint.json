@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Registered user profile metadata and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name for the user.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short listener bio.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "favoriteGenre": {
+          "type": "string",
+          "description": "Preferred music genre or mood.",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "dailyLimit": {
+          "type": "integer",
+          "description": "Fixed legacy daily allowance metadata."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Configured IANA timezone identifier.",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "dailyLimit", "timezone", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "User Private Info",
+      "description": "Isolated PII storage for user email address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private info was updated."
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "UserSavedTrack": {
+      "title": "User Saved Track",
+      "description": "Liked, recently played, or playlist track record owned by a verified user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Track video ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "artistNames": {
+          "type": "array",
+          "description": "Bounded list of artist names."
+        },
+        "artistId": {
+          "type": "string",
+          "description": "Primary artist ID if available.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "albumName": {
+          "type": "string",
+          "description": "Album title if available.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "albumId": {
+          "type": "string",
+          "description": "Album ID if available.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "duration": {
+          "type": "string",
+          "description": "Formatted track duration.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Track length in seconds."
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Artwork URL.",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["song", "video"],
+          "description": "Track media kind."
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when saved or played."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "title",
+        "artistNames",
+        "artistId",
+        "albumName",
+        "albumId",
+        "duration",
+        "durationSeconds",
+        "thumbnail",
+        "itemType",
+        "savedAt"
+      ]
+    },
+    "UserPlaylistDoc": {
+      "title": "User Playlist",
+      "description": "Custom playlist metadata created by a verified user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Playlist document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Playlist name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Playlist description.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "coverUrl": {
+          "type": "string",
+          "description": "Playlist cover URL.",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when playlist was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when playlist was last updated."
+        }
+      },
+      "required": ["id", "uid", "name", "description", "coverUrl", "createdAt", "updatedAt"]
+    },
+    "UserDownloadedTrack": {
+      "title": "User Downloaded Track",
+      "description": "Offline audio download metadata synced for a verified user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Track ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "artistNames": {
+          "type": "array",
+          "description": "Bounded list of artist names."
+        },
+        "artistId": {
+          "type": "string",
+          "description": "Primary artist ID if available.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "albumName": {
+          "type": "string",
+          "description": "Album title if available.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "albumId": {
+          "type": "string",
+          "description": "Album ID if available.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "duration": {
+          "type": "string",
+          "description": "Formatted track duration.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Track length in seconds."
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Artwork URL.",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["song", "video"],
+          "description": "Track media kind."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["all", "song", "phonk", "bollywood", "hollywood", "hindi", "english", "podcast", "audiobook"],
+          "description": "Library organization category."
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["internet-archive", "audius", "podcast", "royalty-free", "direct"],
+          "description": "Authorized music provider source."
+        },
+        "audioFormat": {
+          "type": "string",
+          "description": "Audio format extension (e.g. mp3, m4a, ogg).",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type of the downloaded audio file.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fileSizeBytes": {
+          "type": "integer",
+          "description": "Size of downloaded audio file in bytes."
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when download metadata was saved."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "title",
+        "artistNames",
+        "artistId",
+        "albumName",
+        "albumId",
+        "duration",
+        "durationSeconds",
+        "thumbnail",
+        "itemType",
+        "category",
+        "provider",
+        "audioFormat",
+        "mimeType",
+        "fileSizeBytes",
+        "savedAt"
+      ]
+    },
+    "UserUsage": {
+      "title": "User Daily Usage",
+      "description": "Legacy daily credit tracker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dailyLimit": { "type": "integer" },
+        "usedCredits": { "type": "integer" },
+        "periodKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "nextResetAtMs": { "type": "integer" },
+        "totalLifetimeGenerations": { "type": "integer" },
+        "lastResetAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "dailyLimit",
+        "usedCredits",
+        "periodKey",
+        "timezone",
+        "nextResetAtMs",
+        "totalLifetimeGenerations",
+        "lastResetAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiGeneration": {
+      "title": "AI Generation Record",
+      "description": "Legacy AI generation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["playlist", "lyrics", "insight"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "periodKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "mode", "prompt", "title", "content", "periodKey", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/user_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profile metadata and settings."
+    },
+    "/user_profiles/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private PII document for a user."
+    },
+    "/user_profiles/{userId}/liked_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/UserSavedTrack" },
+      "description": "Songs liked by a verified user."
+    },
+    "/user_profiles/{userId}/recent_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/UserSavedTrack" },
+      "description": "Recently played tracks synced for a verified user."
+    },
+    "/user_profiles/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylistDoc" },
+      "description": "Custom playlists created by a verified user."
+    },
+    "/user_profiles/{userId}/playlists/{playlistId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/UserSavedTrack" },
+      "description": "Tracks inside a user's custom playlist."
+    },
+    "/user_profiles/{userId}/downloads/{trackId}": {
+      "schema": { "$ref": "#/entities/UserDownloadedTrack" },
+      "description": "Downloaded song metadata synced for a verified user."
+    },
+    "/user_usage/{userId}": {
+      "schema": { "$ref": "#/entities/UserUsage" },
+      "description": "Legacy usage tracker."
+    },
+    "/ai_generations/{generationId}": {
+      "schema": { "$ref": "#/entities/AiGeneration" },
+      "description": "Legacy AI generation history."
+    }
+  }
+}

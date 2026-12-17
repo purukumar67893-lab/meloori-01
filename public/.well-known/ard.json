@@ -1,0 +1,112 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Meloori",
+    "identifier": "https://meloori.vercel.app"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:meloori.vercel.app:skills:music-discovery",
+      "displayName": "Meloori Music Discovery Guide",
+      "type": "application/agent-skills+md",
+      "url": "https://meloori.vercel.app/llms.txt",
+      "description": "Every Mood Has a Melody. Concise Markdown guide to Meloori public music catalog pages, search, charts, albums, artists, and playlists.",
+      "capabilities": [
+        "MusicSearch",
+        "SongDiscovery",
+        "AlbumBrowsing",
+        "ArtistDiscovery",
+        "PlaylistBrowsing"
+      ],
+      "tags": [
+        "music",
+        "streaming",
+        "songs",
+        "albums",
+        "artists",
+        "playlists"
+      ],
+      "representativeQueries": [
+        "find trending songs and music charts on Meloori",
+        "browse albums artists and curated playlists on Meloori",
+        "read the public page guide for Meloori music streaming"
+      ],
+      "trustManifest": {
+        "identity": "https://meloori.vercel.app",
+        "identityType": "https"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:meloori.vercel.app:skills:webmcp-music-tools",
+      "displayName": "Meloori WebMCP Music Tools",
+      "type": "application/agent-skills+json",
+      "data": {
+        "name": "sonora-webmcp-music-tools",
+        "version": "1.0.0",
+        "origin": "https://meloori.vercel.app/",
+        "transport": "webmcp",
+        "tools": [
+          {
+            "name": "search_music",
+            "description": "Search Meloori for public songs, videos, albums, artists, and playlists.",
+            "readOnly": true,
+            "parameters": {
+              "query": "string (required)",
+              "type": "all | song | video | album | artist | playlist (optional)"
+            }
+          },
+          {
+            "name": "navigate_music_section",
+            "description": "Open a public discovery section on Meloori such as home, songs, albums, artists, playlists, explore, charts, or moods.",
+            "readOnly": true,
+            "parameters": {
+              "section": "home | songs | albums | artists | playlists | explore | charts | moods (required)"
+            }
+          },
+          {
+            "name": "open_music_item",
+            "description": "Open a public song, album, artist, or playlist page on Meloori by its public catalog ID.",
+            "readOnly": true,
+            "parameters": {
+              "kind": "song | album | artist | playlist (required)",
+              "id": "string (required)"
+            }
+          },
+          {
+            "name": "play_song",
+            "description": "Search for a public track on Meloori and start embedded playback in the web player.",
+            "readOnly": false,
+            "parameters": {
+              "query": "string (required)"
+            }
+          }
+        ]
+      },
+      "description": "Browser-native WebMCP tools exposed on Meloori for searching public music, navigating catalog views, opening albums or artists, and playing tracks.",
+      "capabilities": [
+        "WebMCP",
+        "SearchMusic",
+        "NavigateCatalog",
+        "OpenMusicItem",
+        "PlayPublicTrack"
+      ],
+      "tags": [
+        "webmcp",
+        "music-search",
+        "catalog-navigation",
+        "audio-playback"
+      ],
+      "representativeQueries": [
+        "search Meloori for a song artist or album",
+        "open trending charts songs albums or artists on Meloori",
+        "play a song by title or artist on Meloori"
+      ],
+      "trustManifest": {
+        "identity": "https://meloori.vercel.app",
+        "identityType": "https"
+      }
+    }
+  ]
+}

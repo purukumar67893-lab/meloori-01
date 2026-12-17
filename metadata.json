@@ -1,0 +1,8 @@
+{
+  "name": "Sonora",
+  "description": "ZYVORAMusic streaming web application for live search, charts, moods, playlists, lyrics, AI Studio, and continuous playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

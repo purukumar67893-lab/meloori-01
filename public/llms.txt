@@ -1,0 +1,30 @@
+# Meloori — Every Mood Has a Melody
+
+> Meloori ("Every Mood Has a Melody") is a music streaming and discovery web application where listeners can search songs, explore trending charts, browse albums and artists, view lyrics, and manage personal playlists.
+
+Base URL: https://meloori.vercel.app/
+
+Meloori streams public music videos and audio tracks through an embedded player. All public discovery pages support direct URL routing without requiring user authentication. Personal liked songs and custom playlists are stored locally in the listener's browser, with optional Google sign-in for your Meloori listener profile. Meloori does not provide unauthorized audio file downloads and does not expose private account credentials or API keys.
+
+## Core Pages
+
+- [Home](https://meloori.vercel.app/): Main discovery feed with genre filters (Phonk & Drift, Hip-Hop, Electronic, Pop, Lo-Fi, Workout, Bollywood & Desi, Rock, R&B), quick picks, and curated music shelves.
+- [Songs](https://meloori.vercel.app/songs): Live trending songs and top playable tracks with instant playback and queue actions.
+- [Albums](https://meloori.vercel.app/albums): New album releases, singles, EPs, and featured catalog collections.
+- [Artists](https://meloori.vercel.app/artists): Directory of popular musicians, singers, bands, and artist discographies.
+- [Playlists](https://meloori.vercel.app/playlists): Curated mood mixes, genre stations, and themed playlists.
+- [Explore](https://meloori.vercel.app/explore): New releases, trending tracks, and mood and genre categories in one overview.
+- [Charts](https://meloori.vercel.app/charts): Live worldwide trending music charts with full-list play and shuffle controls.
+- [Moods & Genres](https://meloori.vercel.app/moods): Curated mood and genre directories linking to station playlists.
+
+## Dynamic Public Routes
+
+- `https://meloori.vercel.app/song/{videoId}`: Individual song page with artist credits, album link, lyrics when available, and related tracks.
+- `https://meloori.vercel.app/album/{albumId}`: Album detail page with full tracklist and artist links.
+- `https://meloori.vercel.app/artist/{artistId}`: Artist profile with top songs, albums, singles, and related artists.
+- `https://meloori.vercel.app/playlist/{playlistId}`: Public playlist detail page with playable tracklist.
+
+## Machine-Readable Discovery
+
+- [ARD Manifest](https://meloori.vercel.app/.well-known/ard.json): Agentic Resource Discovery (ARD) catalog describing Meloori public discovery guides and WebMCP client capabilities.
+- [XML Sitemap](https://meloori.vercel.app/sitemap.xml): Search engine sitemap listing Meloori indexable catalog routes.
